@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust - Travel Deals, Flights, Hotels & Car Rentals</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        :root {
+            --primary: #0052DB;
+            --primary-dark: #003ea9;
+            --secondary: #FFB303;
+            --dark: #1a1a2e;
+            --light: #f5f5f5;
+            --gray: #6b7280;
+            --border: #e5e7eb;
+            --success: #008a05;
+            --danger: #d13239;
+        }
+
+        body {
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .top-bar {
+            background: var(--dark);
+            color: white;
+            padding: 0.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .top-bar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 1rem;
+        }
+
+        .top-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        header {
+            background: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .header-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .header-nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-nav a:hover {
+            color: var(--primary);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--dark);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 580px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 5% 4rem;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Tabs */
+        .search-tabs {
+            display: flex;
+            gap: 0;
+            background: white;
+            border-radius: 12px 12px 0 0;
+            overflow: hidden;
+        }
+
+        .search-tab {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            color: var(--dark);
+            border: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .search-tab:hover {
+            background: #e9ecef;
+        }
+
+        .search-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .search-panel {
+            background: white;
+            padding: 2rem;
+            border-radius: 0 12px 12px 12px;
+            width: 100%;
+            max-width: 1100px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .search-form {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-field {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-field label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .search-field input,
+        .search-field select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-field input:focus,
+        .search-field select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0,82,219,0.1);
+        }
+
+        .search-field.with-icon {
+            position: relative;
+        }
+
+        .search-field .icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.25rem;
+        }
+
+        .search-field input.icon-left {
+            padding-left: 3rem;
+        }
+
+        .search-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .travelers-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .travelers-selector button {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            background: white;
+            font-size: 1.25rem;
+            cursor: pointer;
+        }
+
+        .travelers-selector button:hover {
+            background: #f3f4f6;
+        }
+
+        .search-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .search-btn:hover {
+            background: #e6a200;
+            transform: translateY(-2px);
+        }
+
+        /* Deal Banner */
+        .deal-banner {
+            background: linear-gradient(90deg, #003ea9 0%, #0052DB 100%);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .deal-banner a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Deals Section */
+        .deals-section {
+            padding: 4rem 5%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+        }
+
+        .section-header a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .deals-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .deals-tab {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            background: white;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .deals-tab.active {
+            background: var(--dark);
+            color: white;
+            border-color: var(--dark);
+        }
+
+        .deals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .deal-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .deal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .deal-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .deal-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--danger);
+            color: white;
+            padding: 0.35rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .deal-badge.green {
+            background: var(--success);
+        }
+
+        .deal-content {
+            padding: 1.25rem;
+        }
+
+        .deal-destination {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .deal-meta {
+            color: var(--gray);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .deal-pricing {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .deal-price-old {
+            text-decoration: line-through;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .deal-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--danger);
+        }
+
+        .deal-per {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Flights Deals */
+        .flight-deal {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .flight-deal:last-child {
+            border-bottom: none;
+        }
+
+        .flight-route {
+            flex: 1;
+        }
+
+        .flight-airports {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .flight-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .flight-price {
+            text-align: right;
+        }
+
+        .flight-price .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Featured Brands */
+        .brands-section {
+            padding: 3rem 5%;
+            background: white;
+        }
+
+        .brands-grid {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            opacity: 0.7;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--gray);
+        }
+
+        /* App Promo */
+        .app-promo {
+            background: var(--primary);
+            padding: 4rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            color: white;
+        }
+
+        .app-content {
+            flex: 1;
+        }
+
+        .app-content h2 {
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .app-content p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .app-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .app-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .app-img {
+            width: 300px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* Destinations */
+        .destinations-section {
+            padding: 4rem 5%;
+        }
+
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .dest-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .dest-card.large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .dest-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .dest-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .dest-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+        }
+
+        .dest-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .dest-overlay p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Support Section */
+        .support-section {
+            padding: 3rem 5%;
+            background: white;
+            text-align: center;
+        }
+
+        .support-content h2 {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .support-features {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .support-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .support-icon {
+            width: 50px;
+            height: 50px;
+            background: #e5e7eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .support-text h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .support-text p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            padding: 4rem 5%;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+        }
+
+        .newsletter-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-content h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .newsletter-content p {
+            opacity: 0.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            background: var(--secondary);
+            color: var(--dark);
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #fafafa;
+            padding: 3rem 5% 1rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social a {
+            width: 36px;
+            height: 36px;
+            background: var(--dark);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 0.85rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .dest-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dest-card.large {
+                grid-column: span 1;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar {
+                display: none;
+            }
+
+            .header-nav {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-tabs {
+                flex-wrap: wrap;
+                border-radius: 12px 12px 0 0;
+            }
+
+            .search-tab {
+                flex: 1;
+                min-width: 50%;
+                justify-content: center;
+                padding: 0.75rem;
+                font-size: 0.85rem;
+            }
+
+            .search-panel {
+                border-radius: 0 0 12px 12px;
+            }
+
+            .search-row {
+                flex-direction: column;
+            }
+
+            .search-field {
+                min-width: 100%;
+            }
+
+            .search-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .deals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dest-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .app-promo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .app-img {
+                width: 200px;
+                height: 150px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div>
+            <span>🎉 Bundle Flight + Hotel + Car and Save up to $567*</span>
+        </div>
+        <div class="top-bar-right">
+            <a href="#">Deals</a>
+            <a href="#">Rewardr</a>
+            <a href="#">Price Guarantee</a>
+            <a href="#">Help</a>
+            <a href="#">List Your Property</a>
+            <a href="#">Sign in</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">wanderlust<span>*</span></div>
+        <div class="header-nav">
+            <a href="#">🔥 Deals</a>
+            <a href="#">✈️ Flights</a>
+            <a href="#">🏨 Hotels</a>
+            <a href="#">🚗 Cars</a>
+            <a href="#">🏝️ Activities</a>
+            <a href="#">More travel</a>
+        </div>
+        <div class="header-actions">
+            <a href="#" class="btn btn-outline">Sign in</a>
+            <a href="#" class="btn btn-primary">Create account</a>
+            <div class="menu-toggle">☰</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Your journey starts here</h1>
+        <p>Compare flights, hotels, cars & more. Save more wherever you travel.</p>
+
+        <div class="search-tabs">
+            <button class="search-tab active">✈️ Flights</button>
+            <button class="search-tab">🏨 Hotels</button>
+            <button class="search-tab">🚗 Cars</button>
+            <button class="search-tab">🏝️ Packages</button>
+            <button class="search-tab">🎫 Activities</button>
+        </div>
+
+        <div class="search-panel">
+            <div class="search-form">
+                <div class="search-row">
+                    <div class="search-field with-icon">
+                        <label>From</label>
+                        <span class="icon">📍</span>
+                        <input type="text" class="icon-left" placeholder="City or airport">
+                    </div>
+                    <div class="search-field with-icon">
+                        <label>To</label>
+                        <span class="icon">✈️</span>
+                        <input type="text" class="icon-left" placeholder="City or airport">
+                    </div>
+                </div>
+                <div class="search-row">
+                    <div class="search-field">
+                        <label>Depart</label>
+                        <input type="date">
+                    </div>
+                    <div class="search-field">
+                        <label>Return</label>
+                        <input type="date">
+                    </div>
+                    <div class="search-field">
+                        <label>Travelers</label>
+                        <select>
+                            <option>1 Traveler</option>
+                            <option selected>2 Travelers</option>
+                            <option>3 Travelers</option>
+                            <option>4 Travelers</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="search-actions">
+                    <label style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox"> Direct flights only
+                    </label>
+                    <button class="search-btn">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="deal-banner">
+        <span>Member Discount: Save 10% on hotels with code <strong>WANDER10</strong></span>
+        <a href="#">Learn more ›</a>
+    </div>
+
+    <section class="deals-section">
+        <div class="section-header">
+            <h2>🔥 Today's Deals</h2>
+            <a href="#">View all deals ›</a>
+        </div>
+        <div class="deals-tabs">
+            <button class="deals-tab active">All Deals</button>
+            <button class="deals-tab">Flights</button>
+            <button class="deals-tab">Hotels</button>
+            <button class="deals-tab">Car Rental</button>
+            <button class="deals-tab">Packages</button>
+        </div>
+        <div class="deals-grid">
+            <div class="deal-card">
+                <div class="deal-img" style="background-image: url('https://picsum.photos/seed/paris/600/400')">
+                    <span class="deal-badge">25% OFF</span>
+                </div>
+                <div class="deal-content">
+                    <div class="deal-destination">Paris, France</div>
+                    <div class="deal-meta">Roundtrip • Mar 15 - Mar 22</div>
+                    <div class="deal-pricing">
+                        <span class="deal-price-old">$1,199</span>
+                        <span class="deal-price">$899</span>
+                        <span class="deal-per">/person</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <div class="deal-img" style="background-image: url('https://picsum.photos/seed/tokyo/600/400')">
+                    <span class="deal-badge">30% OFF</span>
+                </div>
+                <div class="deal-content">
+                    <div class="deal-destination">Tokyo, Japan</div>
+                    <div class="deal-meta">Roundtrip • Apr 1 - Apr 10</div>
+                    <div class="deal-pricing">
+                        <span class="deal-price-old">$1,857</span>
+                        <span class="deal-price">$1,299</span>
+                        <span class="deal-per">/person</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <div class="deal-img" style="background-image: url('https://picsum.photos/seed/bali/600/400')">
+                    <span class="deal-badge green">BUNDLE</span>
+                </div>
+                <div class="deal-content">
+                    <div class="deal-destination">Bali, Indonesia</div>
+                    <div class="deal-meta">Flight + Hotel • Mar 20 - Mar 27</div>
+                    <div class="deal-pricing">
+                        <span class="deal-price-old">$2,400</span>
+                        <span class="deal-price">$1,799</span>
+                        <span class="deal-per">/person</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <div class="deal-img" style="background-image: url('https://picsum.photos/seed/newyork/600/400')">
+                    <span class="deal-badge">20% OFF</span>
+                </div>
+                <div class="deal-content">
+                    <div class="deal-destination">New York, USA</div>
+                    <div class="deal-meta">Roundtrip • Mar 10 - Mar 17</div>
+                    <div class="deal-pricing">
+                        <span class="deal-price-old">$999</span>
+                        <span class="deal-price">$799</span>
+                        <span class="deal-per">/person</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="deals-section" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>✈️ Flight Deals</h2>
+            <a href="#">View all flights ›</a>
+        </div>
+        <div class="deals-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+            <div class="deal-card">
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">LAX → JFK</div>
+                        <div class="flight-time">Nonstop • 5h 20m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$189</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">SFO → LHR</div>
+                        <div class="flight-time">Nonstop • 10h 45m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$459</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">ORD → MIA</div>
+                        <div class="flight-time">Nonstop • 3h 10m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$129</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+            </div>
+            <div class="deal-card">
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">SEA → LAS</div>
+                        <div class="flight-time">Nonstop • 2h 15m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$89</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">BOS → DFW</div>
+                        <div class="flight-time">Nonstop • 4h 30m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$199</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+                <div class="flight-deal">
+                    <div class="flight-route">
+                        <div class="flight-airports">DEN → ATL</div>
+                        <div class="flight-time">Nonstop • 2h 45m</div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price">$149</div>
+                        <div style="font-size: 0.75rem; color: var(--gray);">roundtrip</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="destinations-section">
+        <div class="section-header">
+            <h2>🌍 Explore Popular Destinations</h2>
+            <a href="#">View all destinations ›</a>
+        </div>
+        <div class="dest-grid">
+            <div class="dest-card large">
+                <img src="https://picsum.photos/seed/paris/800/600" alt="Paris">
+                <div class="dest-overlay">
+                    <h3>Paris</h3>
+                    <p>France • 1,237 properties</p>
+                </div>
+            </div>
+            <div class="dest-card">
+                <img src="https://picsum.photos/seed/tokyo/600/400" alt="Tokyo">
+                <div class="dest-overlay">
+                    <h3>Tokyo</h3>
+                    <p>Japan</p>
+                </div>
+            </div>
+            <div class="dest-card">
+                <img src="https://picsum.photos/seed/bali/600/400" alt="Bali">
+                <div class="dest-overlay">
+                    <h3>Bali</h3>
+                    <p>Indonesia</p>
+                </div>
+            </div>
+            <div class="dest-card">
+                <img src="https://picsum.photos/seed/london/600/400" alt="London">
+                <div class="dest-overlay">
+                    <h3>London</h3>
+                    <p>UK</p>
+                </div>
+            </div>
+            <div class="dest-card">
+                <img src="https://picsum.photos/seed/maldives/600/400" alt="Maldives">
+                <div class="dest-overlay">
+                    <h3>Maldives</h3>
+                    <p>Island Paradise</p>
+                </div>
+            </div>
+            <div class="dest-card">
+                <img src="https://picsum.photos/seed/newyork/600/400" alt="New York">
+                <div class="dest-overlay">
+                    <h3>New York</h3>
+                    <p>USA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <div class="brands-grid">
+            <div class="brand-logo">MARRIOTT</div>
+            <div class="brand-logo">Hilton</div>
+            <div class="brand-logo">Hyatt</div>
+            <div class="brand-logo">ACCOR</div>
+            <div class="brand-logo">IHG</div>
+        </div>
+    </section>
+
+    <section class="app-promo">
+        <div class="app-content">
+            <h2>Wanderlust App — More travel, less hassle</h2>
+            <p>Book faster, track flights in real-time, access mobile-exclusive deals, and manage your trips on the go.</p>
+            <div class="app-buttons">
+                <a href="#" class="app-btn">🍎 App Store</a>
+                <a href="#" class="app-btn">🤖 Google Play</a>
+            </div>
+        </div>
+        <div class="app-img">📱</div>
+    </section>
+
+    <section class="support-section">
+        <div class="support-content">
+            <h2>We're here to help, 24/7</h2>
+            <p style="color: var(--gray);">Award-winning customer support — online, on the phone, or on the chat.</p>
+            <div class="support-features">
+                <div class="support-item">
+                    <div class="support-icon">📞</div>
+                    <div class="support-text">
+                        <h4>24/7 Customer Support</h4>
+                        <p>Always here for you</p>
+                    </div>
+                </div>
+                <div class="support-item">
+                    <div class="support-icon">🔒</div>
+                    <div class="support-text">
+                        <h4>Price Guarantee</h4>
+                        <p>We'll match any price</p>
+                    </div>
+                </div>
+                <div class="support-item">
+                    <div class="support-icon">✈️</div>
+                    <div class="support-text">
+                        <h4>Free Cancellation</h4>
+                        <p>On most hotels & flights</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter-section">
+        <div class="newsletter-content">
+            <h2>✈️ Get exclusive deals</h2>
+            <p>Subscribe and be the first to know about flash sales, promo codes, and travel inspiration.</p>
+            <form class="newsletter-form" onsubmit="handleSubscribe(event)">
+                <input type="email" class="newsletter-input" placeholder="Enter your email" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <h3>wanderlust<span>*</span></h3>
+                <p>Wanderlust makes travel planning easier with the best deals on flights, hotels, cars, and activities worldwide.</p>
+                <div class="footer-social">
+                    <a href="#">f</a>
+                    <a href="#">𝕏</a>
+                    <a href="#">in</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Safety</a></li>
+                    <li><a href="#">Cancelation options</a></li>
+                    <li><a href="#">COVID-19</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Cookie Settings</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Wanderlust Travel Inc. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Search tab switching
+        document.querySelectorAll('.search-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.search-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Deals tab switching
+        document.querySelectorAll('.deals-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.deals-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            alert('Thanks for subscribing! Check your inbox for the latest deals.');
+            e.target.reset();
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
